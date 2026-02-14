@@ -2,48 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List with Edit & History</title>
 
-  <!-- ======================
-       Embedded CSS Styling
-       ====================== -->
   <style>
-    /* Reset default browser styles */
+    /* ===== Global Reset ===== */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, sans-serif;
     }
 
-    /* Page background and centering */
     body {
       min-height: 100vh;
       background: #f4f6f8;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
     }
 
-    /* Main container */
-    .todo-container {
-      background: #ffffff;
+    /* ===== Main Container ===== */
+    .container {
+      background: #fff;
       width: 100%;
-      max-width: 500px;
+      max-width: 560px;
       padding: 24px;
       border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
 
-    /* Heading */
-    .todo-container h1 {
+    h1 {
       text-align: center;
       margin-bottom: 20px;
       color: #333;
     }
 
-    /* Input section */
+    /* ===== Input Section ===== */
     .input-section {
       display: flex;
       gap: 10px;
@@ -53,8 +48,8 @@
     .input-section input {
       flex: 1;
       padding: 10px;
-      border: 1px solid #ccc;
       border-radius: 6px;
+      border: 1px solid #ccc;
       outline: none;
     }
 
@@ -64,10 +59,10 @@
 
     .input-section button {
       padding: 10px 16px;
-      background: #4a90e2;
-      color: #fff;
       border: none;
       border-radius: 6px;
+      background: #4a90e2;
+      color: white;
       cursor: pointer;
     }
 
@@ -75,14 +70,13 @@
       background: #357bd8;
     }
 
-    /* Section titles */
+    /* ===== Sections ===== */
     h2 {
       margin-bottom: 10px;
       font-size: 18px;
       color: #444;
     }
 
-    /* Task list layout */
     ul {
       list-style: none;
       margin-bottom: 20px;
@@ -91,103 +85,161 @@
     li {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
       padding: 10px;
       border: 1px solid #e0e0e0;
       border-radius: 6px;
       margin-bottom: 8px;
     }
 
-    /* Task label */
-    .task-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
+    .task-text {
+      flex: 1;
     }
 
-    /* Hide checkbox (used only for CSS state) */
-    .task-label input {
-      display: none;
-    }
-
-    /* Custom complete button */
+    /* ===== Buttons ===== */
     .complete-btn {
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-size: 12px;
       background: #28a745;
       color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
     }
 
-    /* Completed task styling */
-    .task-label input:checked + span {
-      text-decoration: line-through;
-      color: #888;
+    .complete-btn:hover {
+      background: #1e7e34;
     }
 
-    /* Move completed tasks visually */
-    .task-label input:checked ~ .complete-btn {
-      display: none;
+    .edit-btn {
+      background: #ffc107;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
     }
 
-    /* History section styling */
+    .edit-btn:hover {
+      background: #e0a800;
+    }
+
+    .save-btn {
+      background: #17a2b8;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .save-btn:hover {
+      background: #117a8b;
+    }
+
+    /* ===== History ===== */
     .history li {
       background: #f0f0f0;
-      border-color: #d0d0d0;
-    }
-
-    /* Accessibility hover effect */
-    li:hover {
-      background: #fafafa;
+      color: #666;
+      text-decoration: line-through;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ======================
-       Main To-Do Container
-       ====================== -->
-  <div class="todo-container">
-
+  <div class="container">
     <h1>To-Do List</h1>
 
-    <!-- Input section (UI only, no JS functionality) -->
+    <!-- Input -->
     <div class="input-section">
-      <input type="text" placeholder="Enter a new task" />
-      <button>Add Task</button>
+      <input type="text" id="taskInput" placeholder="Enter a new task">
+      <button onclick="addTask()">Add Task</button>
     </div>
 
-    <!-- Active Tasks Section -->
+    <!-- Active Tasks -->
     <h2>Active Tasks</h2>
-    <ul>
-      <li>
-        <label class="task-label">
-          <input type="checkbox" />
-          <span>Learn HTML & CSS</span>
-          <span class="complete-btn">Complete</span>
-        </label>
-      </li>
+    <ul id="taskList"></ul>
 
-      <li>
-        <label class="task-label">
-          <input type="checkbox" />
-          <span>Build To-Do UI</span>
-          <span class="complete-btn">Complete</span>
-        </label>
-      </li>
-    </ul>
-
-    <!-- Completed Tasks / History Section -->
-    <h2>Task History</h2>
-    <ul class="history">
-      <li>
-        <span>Setup project folder</span>
-      </li>
-    </ul>
-
+    <!-- History -->
+    <h2>Task History (Latest First)</h2>
+    <ul id="historyList" class="history"></ul>
   </div>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const historyList = document.getElementById("historyList");
+
+    // Add Task
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (text === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = text;
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "edit-btn";
+      editBtn.textContent = "Edit";
+
+      const completeBtn = document.createElement("button");
+      completeBtn.className = "complete-btn";
+      completeBtn.textContent = "Complete";
+
+      // Edit task
+      editBtn.onclick = function () {
+        editTask(li, span, editBtn);
+      };
+
+      // Complete task
+      completeBtn.onclick = function () {
+        moveToHistory(span.textContent);
+        li.remove();
+      };
+
+      li.append(span, editBtn, completeBtn);
+      taskList.appendChild(li);
+
+      taskInput.value = "";
+    }
+
+    // Edit Task Logic
+    function editTask(li, span, editBtn) {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = span.textContent;
+      input.style.flex = "1";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.className = "save-btn";
+      saveBtn.textContent = "Save";
+
+      saveBtn.onclick = function () {
+        span.textContent = input.value.trim() || span.textContent;
+        li.replaceChild(span, input);
+        li.replaceChild(editBtn, saveBtn);
+      };
+
+      li.replaceChild(input, span);
+      li.replaceChild(saveBtn, editBtn);
+    }
+
+    // Move to History
+    function moveToHistory(text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      historyList.prepend(li);
+    }
+  </script>
 
 </body>
 </html>
